@@ -10,6 +10,14 @@ const pots = [
   { poids: '950 g', prix: '25 €', kilo: 'soit 21,05 € le kilo', img: pot950 },
 ];
 
+// Mêmes valeurs et libellés que MIEL_SUJETS dans public/contact-lib.php.
+const sujets = [
+  ['question', 'Une question sur le miel'],
+  ['commande', 'Commander du miel'],
+  ['commercant', 'Je suis commerçant (dépôt-vente)'],
+  ['autre', 'Autre'],
+];
+
 // Brouillon rédigé par Claude, à relire par Alexis.
 const faq = [
   {
@@ -96,7 +104,39 @@ const faq = [
       </div>
     </section>
 
-    <section class="section" id="contact"></section>
+    <section class="section" id="contact">
+      <div class="wrap etroit">
+        <h2>Une question ?</h2>
+        <p class="commercant">
+          Vous êtes commerçant ? Pour un dépôt-vente, écrivez-nous en choisissant
+          « Je suis commerçant ».
+        </p>
+        <form class="card form" action="/contact.php" method="post">
+          <label>Votre nom
+            <input name="nom" required maxlength="100" autocomplete="name" />
+          </label>
+          <label>Votre e-mail
+            <input type="email" name="email" required autocomplete="email" />
+          </label>
+          <label>Téléphone (facultatif)
+            <input type="tel" name="telephone" maxlength="30" autocomplete="tel" pattern="[0-9 +\(\)\.\-]*" />
+          </label>
+          <label>Sujet
+            <select name="sujet">
+              {sujets.map(([valeur, libelle]) => <option value={valeur}>{libelle}</option>)}
+            </select>
+          </label>
+          <label>Votre message
+            <textarea name="message" required maxlength="5000" rows="6"></textarea>
+          </label>
+          <div class="piege" aria-hidden="true">
+            <label>Ne pas remplir <input name="site_web" tabindex="-1" autocomplete="off" /></label>
+          </div>
+          <button class="btn" type="submit">Envoyer</button>
+        </form>
+        <p class="ou">ou appelez le <a href="tel:+33749842404">07 49 84 24 04</a></p>
+      </div>
+    </section>
   </main>
 </Base>
 
@@ -161,7 +201,6 @@ const faq = [
     margin: 1.75rem 0 0;
   }
 
-  .etroit { max-width: 44rem; }
   .provenance { text-align: center; }
   .region { font: 700 1.6rem var(--titre); color: var(--brun-fonce); margin: 0; }
   .communes { color: var(--or-texte); font-weight: 600; margin-top: .25rem; }
@@ -174,4 +213,23 @@ const faq = [
     list-style-position: inside;
   }
   .faq p { margin: 0; padding: 0 1.25rem 1.25rem; }
+
+  .commercant { text-align: center; margin: 0 0 1.5rem; }
+  .form { display: grid; gap: 1rem; }
+  .form label { display: grid; gap: .35rem; font-weight: 600; }
+  .form input, .form select, .form textarea {
+    width: 100%;
+    font: 400 1rem var(--texte); /* 16 px : évite le zoom automatique sur iPhone */
+    color: var(--brun);
+    background: #fff;
+    border: 2px solid var(--or-clair);
+    border-radius: .6rem;
+    padding: .75rem .9rem;
+  }
+  .form input:focus, .form select:focus, .form textarea:focus { border-color: var(--or); }
+  .form textarea { resize: vertical; }
+  .form .btn { width: 100%; }
+  /* champ piège : invisible pour les humains, rempli par les robots */
+  .piege { position: absolute; left: -9999px; }
+  .ou { text-align: center; margin-top: 1.25rem; }
 </style>

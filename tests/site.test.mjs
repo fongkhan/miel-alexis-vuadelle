@@ -22,3 +22,24 @@ test('home content', () => {
     assert.ok(html.includes(s), `manque : ${s}`);
   assert.equal((html.match(/<details/g) || []).length, 5);
 });
+
+test('contact form', () => {
+  const html = page('index.html');
+  for (const s of ['action="/contact.php"', 'method="post"', 'name="nom"', 'name="email"',
+    'type="email"', 'name="telephone"', 'name="sujet"', 'value="commercant"',
+    'name="message"', 'maxlength="5000"', 'name="site_web"', 'Vous êtes commerçant'])
+    assert.ok(html.includes(s), `manque : ${s}`);
+});
+
+test('merci page', () => assert.match(page('merci/index.html'), /Merci/));
+
+test('erreur page shows phone', () => {
+  const html = page('erreur/index.html');
+  assert.match(html, /07 49 84 24 04/);
+  assert.match(html, /href="\/#contact"/);
+});
+
+test('php copied to dist', () => {
+  assert.ok(page('contact.php').includes('miel_handle'));
+  assert.ok(page('contact-lib.php').includes('MIEL_TO'));
+});
