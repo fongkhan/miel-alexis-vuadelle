@@ -61,11 +61,12 @@ const faq = [
   <header class="hero">
     <Image src={alveoles} alt="" class="deco alveoles" width={150} densities={[1, 2]} loading="eager" />
     <Image src={aquarelle} alt="" class="deco aquarelle" width={320} densities={[1, 2]} loading="eager" />
-    <Image src={rameau} alt="" class="deco rameau" width={96} densities={[1, 2]} loading="eager" />
+    <Image src={rameau} alt="" class="deco rameau" width={120} densities={[1, 1.6]} loading="eager" />
     <Image src={abeilleVol} alt="" class="deco abeille-vol" width={150} densities={[1, 2]} loading="eager" />
     <div class="wrap hero-contenu">
       <Image src={abeille} alt="" class="abeille" width={112} densities={[1, 2]} loading="eager" />
-      <h1 class="logo"><Image src={logo} alt="Lez’abeilles du Père Adnet" width={480} densities={[1, 2]} loading="eager" /></h1>
+      <h1 class="logo"><Image src={logo} alt="Lez’abeilles du Père Adnet" loading="eager"
+        widths={[360, 480, 720, 960, 1440]} sizes="(min-width: 32.5rem) 30rem, calc(100vw - 2.5rem)" /></h1>
       <div class="actions">
         <a class="btn" href="tel:+33749842404">Appeler</a>
         <a class="btn-outline" href="#contact">Écrire</a>
@@ -104,7 +105,7 @@ const faq = [
           <div class="info">
             <Image src={iconeProvenance} alt="" class="icone" width={72} densities={[1, 2]} />
             <div>
-              <p class="info-titre">Provenance du miel&nbsp;:</p>
+              <h2 class="info-titre">Provenance du miel&nbsp;:</h2>
               <p class="region">Ardennes</p>
               <p class="communes"><span>Villers-Semeuse</span>, <span>Les Ayvelles</span> & <span>Saint-Marceau</span></p>
             </div>
@@ -112,7 +113,7 @@ const faq = [
           <Image src={voluteBandeau} alt="" class="bandeau-sep" />
           <div class="info">
             <Image src={iconeEspeces} alt="" class="icone" width={72} densities={[1, 2]} />
-            <p class="info-titre">Vente exclusivement en espèces</p>
+            <h2 class="info-titre">Vente exclusivement en espèces</h2>
           </div>
         </div>
         <p class="producteurs">
@@ -193,11 +194,9 @@ const faq = [
   .actions { display: flex; flex-wrap: wrap; justify-content: center; gap: .75rem; margin-top: 2rem; }
   .actions a { min-width: 9rem; }
 
-  @media (min-width: 36rem) {
-    /* tablette : encore en haut, à l'écart du logo */
-    .rameau { width: 4.5rem; }
-    .abeille-vol { top: 3rem; width: 6.5rem; }
-  }
+  /* tablette : encore en haut, à l'écart du logo (le rameau ne grandit que quand il y a la place) */
+  @media (min-width: 36rem) { .abeille-vol { top: 3rem; width: 6.5rem; } }
+  @media (min-width: 44rem) { .rameau { width: 4.5rem; } }
   @media (min-width: 60rem) {
     /* placés comme sur l'affiche : rameau à gauche du titre, abeille de profil à droite de « Père Adnet » */
     .rameau { top: 3rem; left: max(.75rem, calc(50% - 25.5rem)); width: 7.5rem; }
@@ -267,7 +266,13 @@ const faq = [
   .info ~ .info { border-top: 1px solid var(--or-clair); padding-top: 1.25rem; }
   .info p { margin: 0; }
   .icone { width: 4.5rem; flex: none; }
-  .info-titre { font-weight: 700; font-size: 1.05rem; line-height: 1.35; }
+  /* titres h2 (navigation au lecteur d'écran), mais avec le style sobre de l'affiche */
+  .info-titre {
+    font: 700 1.05rem / 1.35 var(--texte);
+    color: var(--brun);
+    text-align: left;
+    margin: 0;
+  }
   .region { font: 700 1.6rem / 1.2 var(--texte); color: var(--brun-fonce); }
   .communes { font-size: .9rem; }
   .communes span { white-space: nowrap; } /* pas de coupure sur le tiret de « Saint-Marceau » */

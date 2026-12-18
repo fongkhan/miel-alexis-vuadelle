@@ -15,9 +15,10 @@ test('base layout', () => {
 
 test('home content', () => {
   const html = page('index.html').replaceAll('&amp;', '&');
-  // texte visible, balises retirées : les communes sont découpées en <span> insécables
-  const texte = html.replace(/<[^>]+>/g, '');
-  for (const s of ['Lez’abeilles', 'Père Adnet', 'Miel d’abeilles noires',
+  // texte visible de <main> seulement (le <title> contient déjà plusieurs de ces mots),
+  // balises retirées : les communes sont découpées en <span> insécables
+  const texte = html.slice(html.indexOf('<main'), html.indexOf('</main>')).replace(/<[^>]+>/g, '');
+  for (const s of ['Miel d’abeilles noires',
     '500 g', '15 €', 'soit 24,00 € le kilo', '950 g', '25 €', 'soit 21,05 € le kilo',
     'Vente exclusivement en espèces', 'Provenance du miel', 'Ardennes',
     'Villers-Semeuse, Les Ayvelles & Saint-Marceau',
@@ -30,6 +31,27 @@ test('home content', () => {
 test('logo is an image named for screen readers', () => {
   // les polices du logo sont payantes : le logo de l'affiche est servi en image
   assert.match(page('index.html'), /<h1[^>]*>\s*<img[^>]*alt="Lez’abeilles du Père Adnet"/);
+});
+
+test('logo stays sharp on 3x phones', () => {
+  const img = page('index.html').match(/<h1[^>]*>\s*(<img[^>]*>)/)[1];
+  const widths = [...img.match(/srcset="([^"]*)"/)[1].matchAll(/(\d+)w/g)].map((m) => +m[1]);
+  // téléphone de 430 px en densité 3 : environ 1170 px de logo
+  assert.ok(widths.length && Math.max(...widths) >= 1170, img);
+  assert.match(img, /\ssizes="/);
+});
+
+test('laurel 1x file is not upscaled on desktop', () => {
+  // affiché à 7.5rem (120 px) sur ordinateur
+  const img = page('index.html').match(/<img[^>]*class="deco rameau"[^>]*>/)[0];
+  assert.ok(+img.match(/\swidth="(\d+)"/)[1] >= 120, img);
+});
+
+test('banner titles are headings', () => {
+  // le bandeau remplace la section « D’où il vient » : il garde des titres pour la navigation au lecteur d'écran
+  const titres = (page('index.html').match(/<h2[^>]*>[^<]*<\/h2>/g) || []).join(' ');
+  assert.match(titres, /Provenance du miel/);
+  assert.match(titres, /Vente exclusivement en espèces/);
 });
 
 test('every image has an alt', () => {
