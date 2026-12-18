@@ -31,7 +31,16 @@ test('contact form', () => {
     assert.ok(html.includes(s), `manque : ${s}`);
 });
 
-test('merci page', () => assert.match(page('merci/index.html'), /Merci/));
+test('phone pattern valid for browsers', () => {
+  // les navigateurs compilent l'attribut pattern avec le drapeau « v »
+  const p = page('index.html').match(/pattern="([^"]*)"/)[1];
+  const re = new RegExp(`^(?:${p})$`, 'v');
+  assert.ok(re.test('06 12 34 56 78'));
+  assert.ok(re.test('+33 (0)6.12.34.56.78'));
+  assert.ok(!re.test('06/12/34'));
+});
+
+test('merci page',() => assert.match(page('merci/index.html'), /Merci/));
 
 test('erreur page shows phone', () => {
   const html = page('erreur/index.html');

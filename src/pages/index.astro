@@ -119,7 +119,7 @@ const faq = [
             <input type="email" name="email" required autocomplete="email" />
           </label>
           <label>Téléphone (facultatif)
-            <input type="tel" name="telephone" maxlength="30" autocomplete="tel" pattern="[0-9 +\(\)\.\-]*" />
+            <input type="tel" name="telephone" maxlength="30" autocomplete="tel" pattern={String.raw`[0-9 +\(\)\.\-]*`} />
           </label>
           <label>Sujet
             <select name="sujet">
