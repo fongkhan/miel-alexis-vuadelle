@@ -15,12 +15,34 @@ test('base layout', () => {
 
 test('home content', () => {
   const html = page('index.html').replaceAll('&amp;', '&');
-  for (const s of ['Lez’abeilles', 'Père Adnet', 'Miel d’abeilles noires · Ardennes',
+  // texte visible, balises retirées : les communes sont découpées en <span> insécables
+  const texte = html.replace(/<[^>]+>/g, '');
+  for (const s of ['Lez’abeilles', 'Père Adnet', 'Miel d’abeilles noires',
     '500 g', '15 €', 'soit 24,00 € le kilo', '950 g', '25 €', 'soit 21,05 € le kilo',
-    'Paiement en espèces uniquement', 'Villers-Semeuse, Les Ayvelles & Saint-Marceau',
-    'Christian & Gilles Adnet', 'Récolte de printemps & été', 'id="contact"'])
-    assert.ok(html.includes(s), `manque : ${s}`);
+    'Vente exclusivement en espèces', 'Provenance du miel', 'Ardennes',
+    'Villers-Semeuse, Les Ayvelles & Saint-Marceau',
+    'Christian & Gilles Adnet', 'Récolte de printemps & été'])
+    assert.ok(texte.includes(s), `manque : ${s}`);
+  assert.ok(html.includes('id="contact"'));
   assert.equal((html.match(/<details/g) || []).length, 5);
+});
+
+test('logo is an image named for screen readers', () => {
+  // les polices du logo sont payantes : le logo de l'affiche est servi en image
+  assert.match(page('index.html'), /<h1[^>]*>\s*<img[^>]*alt="Lez’abeilles du Père Adnet"/);
+});
+
+test('every image has an alt', () => {
+  const imgs = page('index.html').match(/<img\b[^>]*>/g) || [];
+  assert.ok(imgs.length >= 10, `seulement ${imgs.length} images`);
+  // Astro écrit alt="" sous la forme « alt » seul : c'est équivalent en HTML (image décorative)
+  for (const img of imgs) assert.match(img, /\salt(="[^"]*")?[\s>]/, img);
+});
+
+test('no script font shipped', () => {
+  // le logo est une image : Great Vibes ne sert plus
+  const files = readdirSync(new URL('../dist/_astro/', import.meta.url));
+  assert.ok(!files.some((f) => f.includes('great-vibes')), 'police Great Vibes encore livrée');
 });
 
 test('contact form', () => {

@@ -7,9 +7,10 @@
   --or-clair: #E7C98A;
   /* #B8862B n'atteint pas le contraste AA sur le crème : texte doré plus foncé */
   --or-texte: #8A5E12;
+  /* doré des cadres de l'affiche : décoration seulement, trop clair pour du texte */
+  --or-cadre: #D1921F;
   --titre: 'Playfair Display', Georgia, serif;
   --texte: 'Montserrat', system-ui, sans-serif;
-  --script: 'Great Vibes', cursive;
 }
 
 *, *::before, *::after { box-sizing: border-box; }
@@ -37,7 +38,6 @@ h2 { font-size: clamp(1.7rem, 6vw, 2.4rem); text-align: center; }
 .section { padding-block: 3rem; }
 .etroit { max-width: 44rem; }
 .simple { text-align: center; min-height: 55vh; display: grid; place-content: center; }
-.intro { text-align: center; color: var(--or-texte); font-weight: 600; margin: -.25rem 0 2rem; }
 
 .card {
   background: var(--carte);
