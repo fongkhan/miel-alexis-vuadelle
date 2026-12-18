@@ -48,6 +48,13 @@ test('erreur page shows phone', () => {
   assert.match(html, /href="\/#contact"/);
 });
 
+test('mentions legales', () => {
+  const html = page('mentions-legales/index.html');
+  for (const s of ['Alexis Vuadelle', 'particulier', 'basé à Clamart', 'o2switch',
+    'miel@alexis-vuadelle.com', '07 49 84 24 04'])
+    assert.ok(html.includes(s), `manque : ${s}`);
+});
+
 test('php copied to dist', () => {
   assert.ok(page('contact.php').includes('miel_handle'));
   assert.ok(page('contact-lib.php').includes('MIEL_TO'));
