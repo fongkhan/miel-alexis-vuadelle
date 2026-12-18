@@ -9,7 +9,8 @@ import Base from '../layouts/Base.astro';
         Un souci a empêché l’envoi. Vérifiez votre adresse e-mail et réessayez,
         ou appelez directement le <a href="tel:+33749842404">07 49 84 24 04</a>.
       </p>
-      <p><a class="btn" href="/#contact">Réessayer</a></p>
+      <!-- revenir en arrière garde le message déjà tapé ; le lien sert si l'historique est vide -->
+      <p><a class="btn" href="/#contact" onclick="if (history.length > 1) { history.back(); return false; }">Réessayer</a></p>
     </div>
   </main>
 </Base>

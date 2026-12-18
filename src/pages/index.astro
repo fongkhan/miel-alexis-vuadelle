@@ -116,7 +116,8 @@ const faq = [
             <input name="nom" required maxlength="100" autocomplete="name" />
           </label>
           <label>Votre e-mail
-            <input type="email" name="email" required autocomplete="email" />
+            <input type="email" name="email" required autocomplete="email"
+              pattern={String.raw`[^@\s]+@[^@\s]+\.[^@\s]+`} title="Une adresse complète, par exemple nom@exemple.fr" />
           </label>
           <label>Téléphone (facultatif)
             <input type="tel" name="telephone" maxlength="30" autocomplete="tel" pattern={String.raw`[0-9 +\(\)\.\-]*`} />
@@ -223,11 +224,11 @@ const faq = [
     font: 400 1rem var(--texte); /* 16 px : évite le zoom automatique sur iPhone */
     color: var(--brun);
     background: #fff;
-    border: 2px solid var(--or-clair);
+    border: 2px solid var(--or);
     border-radius: .6rem;
     padding: .75rem .9rem;
   }
-  .form input:focus, .form select:focus, .form textarea:focus { border-color: var(--or); }
+  .form input:focus, .form select:focus, .form textarea:focus { border-color: var(--brun-fonce); }
   .form textarea { resize: vertical; }
   .form .btn { width: 100%; }
   /* champ piège : invisible pour les humains, rempli par les robots */

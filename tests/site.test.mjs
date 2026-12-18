@@ -1,6 +1,6 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
-import { readFileSync } from 'node:fs';
+import { readFileSync, readdirSync } from 'node:fs';
 
 const page = (path) => readFileSync(new URL(`../dist/${path}`, import.meta.url), 'utf8');
 
@@ -33,14 +33,42 @@ test('contact form', () => {
 
 test('phone pattern valid for browsers', () => {
   // les navigateurs compilent l'attribut pattern avec le drapeau « v »
-  const p = page('index.html').match(/pattern="([^"]*)"/)[1];
+  const p = page('index.html').match(/name="telephone"[^>]*pattern="([^"]*)"/)[1];
   const re = new RegExp(`^(?:${p})$`, 'v');
   assert.ok(re.test('06 12 34 56 78'));
   assert.ok(re.test('+33 (0)6.12.34.56.78'));
   assert.ok(!re.test('06/12/34'));
 });
 
-test('merci page',() => assert.match(page('merci/index.html'), /Merci/));
+test('email pattern requires a domain with a dot', () => {
+  // PHP refuse zoe@gmail : le navigateur doit le bloquer avant l'envoi
+  const p = page('index.html').match(/name="email"[^>]*pattern="([^"]*)"|pattern="([^"]*)"[^>]*name="email"/);
+  assert.ok(p, 'pas de pattern sur le champ e-mail');
+  const re = new RegExp(`^(?:${p[1] ?? p[2]})$`, 'v');
+  assert.ok(re.test('zoe@gmail.com'));
+  assert.ok(!re.test('zoe@gmail'));
+});
+
+test('erreur retry goes back to keep the typed message', () => {
+  assert.match(page('erreur/index.html'), /onclick="[^"]*history\.back\(\)/);
+});
+
+test('https redirect', () => {
+  const h = page('.htaccess');
+  assert.match(h, /RewriteCond %\{HTTPS\} off/);
+  assert.match(h, /R=301/);
+});
+
+test('form field borders use the dark gold (contrast 3:1)', () => {
+  const dir = new URL('../dist/_astro/', import.meta.url);
+  const css = readdirSync(dir).filter((f) => f.endsWith('.css'))
+    .map((f) => readFileSync(new URL(f, dir), 'utf8')).join('');
+  const rule = css.match(/\.form[^{}]*textarea[^{}]*\{([^}]*)\}/);
+  assert.ok(rule, 'règle des champs introuvable');
+  assert.match(rule[1], /border:2px solid var\(--or\)(;|$)/);
+});
+
+test('merci page', () => assert.match(page('merci/index.html'), /Merci/));
 
 test('erreur page shows phone', () => {
   const html = page('erreur/index.html');

@@ -31,7 +31,9 @@ Une seule fois, dans cPanel :
 1. **Domaines** : créer le sous-domaine `miel.alexis-vuadelle.com` et noter son dossier
    (par exemple `~/miel.alexis-vuadelle.com`).
 2. **Comptes de messagerie** : créer la boîte `miel@alexis-vuadelle.com`, ou une redirection
-   vers ta boîte habituelle. Le formulaire envoie depuis cette adresse.
+   vers ta boîte habituelle. Le formulaire envoie depuis cette adresse. Si les mails du
+   domaine ne sont pas hébergés chez o2switch, régler **Email Routing** sur « Remote »,
+   sinon les messages restent sur le serveur et n’arrivent jamais.
 3. **SSL/TLS Status** : lancer AutoSSL pour avoir le HTTPS sur le sous-domaine.
 
 À chaque mise à jour :
@@ -39,6 +41,7 @@ Une seule fois, dans cPanel :
 1. `npm run build` sur le PC (le site est en pages fixes, le construire sous Windows ne pose
    pas de problème).
 2. Envoyer **le contenu** du dossier `dist/` (pas le dossier lui-même) dans le dossier du
-   sous-domaine, avec le gestionnaire de fichiers de cPanel ou en FTP.
+   sous-domaine, avec le gestionnaire de fichiers de cPanel ou en FTP, **y compris le fichier
+   caché `.htaccess`** (il force le HTTPS).
 3. Tester le formulaire en ligne : le message doit arriver sur miel@alexis-vuadelle.com et
    « Répondre » doit viser l’adresse du visiteur.

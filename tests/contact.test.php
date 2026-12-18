@@ -45,6 +45,11 @@ check(miel_validate(['message' => str_repeat('é', 5001)] + $valide) === null, '
 check(miel_validate(['message' => str_repeat('é', 5000)] + $valide) !== null, 'accepts_5000');
 check(miel_validate(['telephone' => '<script>'] + $valide) === null, 'rejects_bad_phone');
 
+// crlf_counts_as_one : le navigateur compte un retour à la ligne pour 1 caractère (maxlength),
+// mais l'envoie en \r\n ; 1000 lignes de 4 lettres = 4999 caractères pour le navigateur
+$lignes = implode("\r\n", array_fill(0, 1000, 'abcd'));
+check(miel_validate(['message' => $lignes] + $valide) !== null, 'crlf_counts_as_one');
+
 // unknown_subject_becomes_autre
 check(miel_validate(['sujet' => 'xyz'] + $valide)['sujet'] === 'autre', 'unknown_subject_becomes_autre');
 

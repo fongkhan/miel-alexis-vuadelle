@@ -20,6 +20,10 @@ function miel_validate(array $post): ?array
     $telephone = $champ('telephone') ?? '';
     $sujet = $champ('sujet') ?? '';
     $message = $champ('message');
+    if ($message !== null) {
+        // Le navigateur envoie les retours à la ligne en \r\n mais les compte pour 1 (maxlength).
+        $message = str_replace("\r\n", "\n", $message);
+    }
 
     if ($nom === null || $email === null || $message === null) {
         return null;
