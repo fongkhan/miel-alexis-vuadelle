@@ -1,11 +1,177 @@
 ---
+import { Image } from 'astro:assets';
 import Base from '../layouts/Base.astro';
+import abeille from '../assets/abeille.png';
+import pot500 from '../assets/pot-500.png';
+import pot950 from '../assets/pot-950.png';
+
+const pots = [
+  { poids: '500 g', prix: '15 €', kilo: 'soit 24,00 € le kilo', img: pot500 },
+  { poids: '950 g', prix: '25 €', kilo: 'soit 21,05 € le kilo', img: pot950 },
+];
+
+// Brouillon rédigé par Claude, à relire par Alexis.
+const faq = [
+  {
+    q: 'Comment avoir du miel ?',
+    r: 'Appelez ou écrivez à Alexis (07 49 84 24 04 ou le formulaire en bas de page). On convient ensemble d’un moment pour le retrait, en main propre.',
+  },
+  { q: 'Comment payer ?', r: 'En espèces uniquement, au moment du retrait.' },
+  {
+    q: 'Pourquoi des abeilles noires ?',
+    r: 'L’abeille noire est l’abeille d’origine d’Europe de l’Ouest. Rustique, elle est faite pour le climat des Ardennes.',
+  },
+  {
+    q: 'Mon miel a durci : est-ce normal ?',
+    r: 'Oui. Presque tous les miels finissent par cristalliser : c’est naturel et ça ne change pas leur qualité. Pour le rendre liquide, un bain-marie doux suffit, sans dépasser 40 °C.',
+  },
+  {
+    q: 'Comment le conserver ?',
+    r: 'Pot bien fermé, au sec, à température ambiante et à l’abri de la lumière.',
+  },
+];
 ---
 <Base
   title="Lez’abeilles du Père Adnet — Miel d’abeilles noires des Ardennes"
-  description="Miel d’abeilles noires récolté dans les Ardennes par Christian & Gilles Adnet. Vente directe, paiement en espèces."
+  description="Miel d’abeilles noires récolté dans les Ardennes par Christian & Gilles Adnet. Pots de 500 g et 950 g, vente directe, paiement en espèces."
 >
+  <header class="hero">
+    <div class="wrap">
+      <Image src={abeille} alt="" class="abeille" loading="eager" />
+      <h1 class="logo">
+        <span class="logo-nom">Lez’abeilles</span>
+        <span class="logo-du">du</span>
+        <span class="logo-script">Père Adnet</span>
+      </h1>
+      <p class="tagline">Miel d’abeilles noires · Ardennes</p>
+      <div class="actions">
+        <a class="btn" href="tel:+33749842404">Appeler</a>
+        <a class="btn-outline" href="#contact">Écrire</a>
+      </div>
+    </div>
+  </header>
+
   <main>
-    <h1>Lez’abeilles du Père Adnet</h1>
+    <section class="section" id="miel">
+      <div class="wrap">
+        <h2>Le miel</h2>
+        <p class="intro">Récolte de printemps & été</p>
+        <div class="pots">
+          {pots.map((p) => (
+            <article class="card pot">
+              <Image src={p.img} alt={`Pot de ${p.poids} de miel Lez’abeilles du Père Adnet`} />
+              <h3>{p.poids}</h3>
+              <p class="prix">{p.prix}</p>
+              <p class="kilo">{p.kilo}</p>
+            </article>
+          ))}
+        </div>
+        <p class="especes">Paiement en espèces uniquement</p>
+      </div>
+    </section>
+
+    <section class="section" id="provenance">
+      <div class="wrap etroit">
+        <h2>D’où il vient</h2>
+        <div class="card provenance">
+          <p class="region">Ardennes</p>
+          <p class="communes">Villers-Semeuse, Les Ayvelles & Saint-Marceau</p>
+          <p>
+            Production familiale de Christian & Gilles Adnet, apiculteurs dans les Ardennes,
+            vendue directement du producteur, en circuit court.
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="questions">
+      <div class="wrap etroit">
+        <h2>Questions fréquentes</h2>
+        {faq.map(({ q, r }) => (
+          <details class="card faq">
+            <summary>{q}</summary>
+            <p>{r}</p>
+          </details>
+        ))}
+      </div>
+    </section>
+
+    <section class="section" id="contact"></section>
   </main>
 </Base>
+
+<style>
+  .hero {
+    position: relative;
+    overflow: hidden;
+    text-align: center;
+    padding-block: 3rem 3.5rem;
+    background: radial-gradient(circle at 100% 0, rgba(240, 176, 40, .45), transparent 14rem);
+  }
+  /* alvéoles décoratives à gauche, comme sur l'affiche */
+  .hero::before {
+    content: '';
+    position: absolute;
+    inset: 0 auto 0 0;
+    width: 9rem;
+    background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='56' height='100'%3E%3Cpath d='M28 66L0 50V16L28 0l28 16v34L28 66v34' fill='none' stroke='%23E7C98A' stroke-width='1.5'/%3E%3C/svg%3E");
+    -webkit-mask-image: linear-gradient(to right, #000, transparent);
+    mask-image: linear-gradient(to right, #000, transparent);
+    pointer-events: none;
+  }
+  .hero .wrap { position: relative; }
+  .abeille { width: 110px; margin: 0 auto 1rem; }
+  .logo { margin: 0; }
+  .logo span { display: block; }
+  .logo-nom { font-size: clamp(2.8rem, 13vw, 4.5rem); line-height: 1; }
+  .logo-du {
+    display: flex !important;
+    align-items: center;
+    justify-content: center;
+    gap: .75rem;
+    font: 600 1.4rem var(--texte);
+    color: var(--or-texte);
+    margin-block: .3rem;
+  }
+  .logo-du::before, .logo-du::after { content: ''; width: 3.5rem; height: 2px; background: var(--or); }
+  .logo-script {
+    font: 400 clamp(3.4rem, 16vw, 5.5rem) / 1 var(--script);
+    color: var(--or-texte);
+  }
+  .tagline {
+    margin: 1.5rem 0 2rem;
+    font-weight: 600;
+    font-size: .9rem;
+    letter-spacing: .18em;
+    text-transform: uppercase;
+  }
+  .actions { display: flex; flex-wrap: wrap; justify-content: center; gap: .75rem; }
+  .actions a { min-width: 9rem; }
+
+  .pots { display: grid; gap: 1.25rem; grid-template-columns: repeat(auto-fit, minmax(14rem, 1fr)); }
+  .pot { text-align: center; }
+  .pot img { height: 220px; width: auto; margin: 0 auto 1rem; }
+  .pot h3 { font: 600 2rem var(--texte); color: var(--brun); margin: 0; }
+  .pot h3::after { content: ''; display: block; width: 4rem; height: 2px; background: var(--or); margin: .75rem auto; }
+  .prix { font: 700 3rem/1 var(--titre); color: var(--brun-fonce); margin: 0 0 .5rem; }
+  .kilo { margin: 0; }
+  .especes {
+    text-align: center;
+    font-weight: 600;
+    margin: 1.75rem 0 0;
+  }
+
+  .etroit { max-width: 44rem; }
+  .provenance { text-align: center; }
+  .region { font: 700 1.6rem var(--titre); color: var(--brun-fonce); margin: 0; }
+  .communes { color: var(--or-texte); font-weight: 600; margin-top: .25rem; }
+
+  .faq { padding: 0; margin-bottom: .75rem; }
+  .faq summary {
+    cursor: pointer;
+    padding: 1rem 1.25rem;
+    font-weight: 600;
+    list-style-position: inside;
+  }
+  .faq p { margin: 0; padding: 0 1.25rem 1.25rem; }
+</style>
