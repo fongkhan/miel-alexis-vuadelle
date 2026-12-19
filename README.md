@@ -35,13 +35,16 @@ Une seule fois, dans cPanel :
    domaine ne sont pas hébergés chez o2switch, régler **Email Routing** sur « Remote »,
    sinon les messages restent sur le serveur et n’arrivent jamais.
 3. **SSL/TLS Status** : lancer AutoSSL pour avoir le HTTPS sur le sous-domaine.
+4. **Git Version Control** : cloner `https://github.com/fongkhan/miel-alexis-vuadelle.git`
+   dans le dossier du sous-domaine (vide), puis dans **Manage** choisir la branche
+   `production` et cliquer sur **Update**.
+5. Tester le formulaire en ligne : le message doit arriver sur miel@alexis-vuadelle.com et
+   « Répondre » doit viser l’adresse du visiteur.
 
 À chaque mise à jour :
 
-1. `npm run build` sur le PC (le site est en pages fixes, le construire sous Windows ne pose
-   pas de problème).
-2. Envoyer **le contenu** du dossier `dist/` (pas le dossier lui-même) dans le dossier du
-   sous-domaine, avec le gestionnaire de fichiers de cPanel ou en FTP, **y compris le fichier
-   caché `.htaccess`** (il force le HTTPS).
-3. Tester le formulaire en ligne : le message doit arriver sur miel@alexis-vuadelle.com et
-   « Répondre » doit viser l’adresse du visiteur.
+1. Envoyer les changements sur `main` (`git push`). GitHub teste et construit le site, puis met
+   à jour la branche `production` (`.github/workflows/production.yml`). Si un test échoue,
+   `production` ne change pas. Ne jamais modifier `production` à la main.
+2. Dans cPanel, **Git Version Control** > **Manage** > **Pull or Deploy** : cliquer sur
+   **Update from Remote**.

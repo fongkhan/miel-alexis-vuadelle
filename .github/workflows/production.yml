@@ -1,0 +1,40 @@
+name: Publier production
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency: production
+
+jobs:
+  publier:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-node@v7
+        with:
+          node-version: 22
+          cache: npm
+      - run: npm ci
+      - run: npm test # construit aussi dist/
+      - run: php tests/contact.test.php
+      - name: Mettre dist/ sur la branche production
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git fetch --depth=1 origin production
+          git read-tree --empty
+          git --work-tree=dist add -A -f .
+          tree=$(git write-tree)
+          if [ "$tree" = "$(git rev-parse 'FETCH_HEAD^{tree}')" ]; then
+            echo "Site inchangé, rien à publier."
+            exit 0
+          fi
+          # commit à la suite du précédent : cPanel n'accepte que les mises à jour en avance rapide
+          commit=$(git commit-tree "$tree" -p FETCH_HEAD -m "Site construit depuis main ${GITHUB_SHA::7}")
+          git push origin "$commit:refs/heads/production"
