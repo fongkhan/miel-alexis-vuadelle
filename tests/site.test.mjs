@@ -123,7 +123,7 @@ test('erreur page shows phone', () => {
 test('mentions legales', () => {
   const html = page('mentions-legales/index.html');
   for (const s of ['Alexis Vuadelle', 'particulier', 'basé à Clamart', 'o2switch',
-    'miel@alexis-vuadelle.com', '07 49 84 24 04'])
+    'miel@alexis-vuadelle.com', '07 49 84 24 04', 'Cloudflare, qui le protège, peut déposer un cookie'])
     assert.ok(html.includes(s), `manque : ${s}`);
 });
 
